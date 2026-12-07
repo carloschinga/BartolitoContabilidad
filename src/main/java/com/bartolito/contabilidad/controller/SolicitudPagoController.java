@@ -105,6 +105,8 @@ public class SolicitudPagoController {
 
             @RequestParam String empresaId,
 
+            @RequestParam(defaultValue = "1") String monedaId,
+
             @RequestParam Integer tipSolPagoId,
 
             @RequestParam(required = false) Integer tipConCajId,
@@ -173,6 +175,8 @@ public class SolicitudPagoController {
                 service.registrarSolicitudPago(
 
                         empresaId,
+
+                        monedaId,
 
                         tipSolPagoId,
 
@@ -582,3 +586,4 @@ public class SolicitudPagoController {
 
     }
 }
+

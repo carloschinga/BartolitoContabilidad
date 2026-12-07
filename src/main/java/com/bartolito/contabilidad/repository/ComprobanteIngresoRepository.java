@@ -8,7 +8,10 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Map;
 
@@ -29,15 +32,11 @@ public class ComprobanteIngresoRepository {
         // FECHA
         // ============================================
 
-        SimpleDateFormat formato =
-                new SimpleDateFormat("dd/MM/yyyy");
+        Date fechaSql =
+                convertirFecha(request.get("FechaIngreso"));
 
-
-        java.util.Date fechaUtil =
-                formato.parse(
-                        request.get("FechaIngreso").toString()
-                );
-
+        Date fechaLiqSql =
+                convertirFecha(request.get("FechaLiquidacion"));
 
         // ============================================
         // FIX: usar java.sql.Date explícitamente.
@@ -51,11 +50,6 @@ public class ComprobanteIngresoRepository {
         //
         // java.sql.Date sí se mapea correctamente a DATETIME.
         // ============================================
-
-        java.sql.Date fechaSql =
-                new java.sql.Date(
-                        fechaUtil.getTime()
-                );
 
 
         // ============================================
@@ -188,6 +182,8 @@ public class ComprobanteIngresoRepository {
 
                         "@CtaBancEmpId=?," +
 
+                        "@FechaLiquidacion=?," +
+
                         "@FechaIngreso=?," +
 
                         "@Monto=?," +
@@ -217,6 +213,8 @@ public class ComprobanteIngresoRepository {
 
                 ctaBancEmpId,
 
+                fechaLiqSql,
+
                 fechaSql,
 
                 monto,
@@ -235,6 +233,31 @@ public class ComprobanteIngresoRepository {
 
         );
 
+    }
+
+
+    private Date convertirFecha(Object valor) {
+
+        if (valor == null || valor.toString().trim().isEmpty()) {
+            return null;
+        }
+
+        String fecha = valor.toString().trim();
+
+        LocalDate localDate;
+
+        try {
+            // Formato: yyyy-MM-dd
+            localDate = LocalDate.parse(fecha);
+        } catch (DateTimeParseException e) {
+            // Formato: dd/MM/yyyy
+            localDate = LocalDate.parse(
+                    fecha,
+                    DateTimeFormatter.ofPattern("dd/MM/yyyy")
+            );
+        }
+
+        return java.sql.Date.valueOf(localDate);
     }
 
 }
