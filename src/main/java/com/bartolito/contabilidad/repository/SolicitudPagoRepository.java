@@ -102,6 +102,8 @@ public class SolicitudPagoRepository {
 
             String empresaId,
 
+            String monedaId,
+
             Integer tipSolPagoId,
 
             Integer tipConCajId,
@@ -209,13 +211,17 @@ public class SolicitudPagoRepository {
                             ? null
                             : cenCostResp.trim();
 
+            if (monedaId == null || (!monedaId.trim().equals("1") && !monedaId.trim().equals("2"))) {
+                return Map.of("Resultado", 0, "Mensaje", "Moneda no válida. Seleccione soles o dólares.");
+            }
+
             // =====================================
             // SQL
             // =====================================
 
             String sql =
-                    "EXEC sp_bart_SolicitudPago_Registrar "
-                            + "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?";
+                    "EXEC dbo.sp_bart_SolicitudPago_Registrar "
+                            + "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?";
 
             List<Map<String, Object>> resultado =
                     sigoldJdbc.queryForList(
@@ -261,7 +267,9 @@ public class SolicitudPagoRepository {
 
                             cenCostResp,
 
-                            usuario
+                            usuario,
+
+                            monedaId.trim()
                     );
 
             return resultado.isEmpty()
