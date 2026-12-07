@@ -229,7 +229,7 @@ public class ConciliacionInsanorController {
     // =========================================
     // CONCILIACIÓN - LISTAR CONCILIADOS
     // =========================================
-    @PostMapping("/listarConciliados")
+    @PostMapping("/listar-conciliados")
     public ResponseEntity<?> listarConciliados(
             @RequestBody Map<String, Object> params) {
 
