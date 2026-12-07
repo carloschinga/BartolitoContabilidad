@@ -129,4 +129,14 @@ public class ConciliacionInsanorService {
                 unidComId
         );
     }
+
+    // =========================================
+    // CONCILIACIÓN - LISTAR CONCILIADOS
+    // =========================================
+    public List<Map<String, Object>> listarConciliados(
+            String fechaInicio,
+            String fechaFin) {
+
+        return repository.listarConciliados(fechaInicio, fechaFin);
+    }
 }

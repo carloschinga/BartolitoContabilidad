@@ -226,4 +226,19 @@ public class ConciliacionInsanorController {
         return ResponseEntity.ok(result);
     }
 
+    // =========================================
+    // CONCILIACIÓN - LISTAR CONCILIADOS
+    // =========================================
+    @PostMapping("/listarConciliados")
+    public ResponseEntity<?> listarConciliados(
+            @RequestBody Map<String, Object> params) {
+
+        String fechaInicio = params.get("fechaInicio").toString();
+        String fechaFin = params.get("fechaFin").toString();
+
+        return ResponseEntity.ok(
+                service.listarConciliados(fechaInicio, fechaFin)
+        );
+    }
+
 }

@@ -157,4 +157,19 @@ public class ConciliacionInsanorRepository {
         );
     }
 
+    // =========================================
+    // CONCILIACIÓN - LISTAR CONCILIADOS
+    // =========================================
+    public List<Map<String, Object>> listarConciliados(
+            String fechaInicio,
+            String fechaFin) {
+
+        String sql = "EXEC sp_bart_ins_conciliacion_listar_conciliados ?, ?";
+
+        return jdbcTemplate.queryForList(
+                sql,
+                fechaInicio,
+                fechaFin
+        );
+    }
 }
